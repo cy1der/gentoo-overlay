@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">smokin-salmon/smoked-salmon</remote-id>
+		<bugs-to>https://github.com/smokin-salmon/smoked-salmon/issues</bugs-to>
+	</upstream>
+	<longdescription>
+		smoked-salmon (salmon) prepares and uploads music releases to Gazelle-based
+		trackers such as RED, OPS and DIC. It checks rip logs, generates and verifies
+		spectrals, detects upconverts and MQA, gathers metadata from several stores and
+		databases, retags and renames files, transcodes to other formats, and injects
+		the resulting torrents into qBittorrent, Transmission, Deluge or ruTorrent.
+	</longdescription>
+</pkgmetadata>

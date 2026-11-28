@@ -315,6 +315,13 @@ pypi = "pyoxipng"
 # the vendored version
 x_mode = "ai"
 
+["net-p2p/smoked-salmon"]
+source = "github"
+github = "smokin-salmon/smoked-salmon"
+use_latest_release = true
+# Dependency floors move with most releases
+x_mode = "ai"
+
 # --- issue: too heavy for a hosted runner, or needs a manual check ---------
 
 ["sci-libs/vtk"]

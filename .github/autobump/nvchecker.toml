@@ -293,6 +293,13 @@ pypi = "pycambia"
 # CRATES and GIT_CRATES follow Cargo.lock
 x_mode = "ai"
 
+["dev-python/pyoxipng"]
+source = "pypi"
+pypi = "pyoxipng"
+# CRATES follows Cargo.lock (plus pkg-config); the libdeflate-sys patch names
+# the vendored version
+x_mode = "ai"
+
 # --- issue: too heavy for a hosted runner, or needs a manual check ---------
 
 ["sci-libs/vtk"]

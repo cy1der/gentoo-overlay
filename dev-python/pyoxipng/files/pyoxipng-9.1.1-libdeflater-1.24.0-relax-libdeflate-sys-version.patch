@@ -1,0 +1,18 @@
+Accept any system libdeflate at least as new as the one libdeflate-sys
+bundles. Otherwise it silently builds its bundled copy, which GCC 16 rejects
+(unknown target attribute 'evex512').
+Same as media-gfx/oxipng::gentoo, https://bugs.gentoo.org/944285
+
+This patch should be applied from ${WORKDIR}.
+
+--- a/cargo_home/gentoo/libdeflate-sys-1.24.0/build.rs
++++ b/cargo_home/gentoo/libdeflate-sys-1.24.0/build.rs
+@@ -9,7 +9,7 @@ fn main() {
+     if pkg_config::Config::new()
+         .print_system_libs(false)
+         .cargo_metadata(true)
+-        .exactly_version("1.24")
++        .atleast_version("1.24")
+         .probe("libdeflate")
+         .is_ok()
+     {

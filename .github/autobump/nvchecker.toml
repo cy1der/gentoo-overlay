@@ -209,6 +209,11 @@ source = "pypi"
 pypi = "torf"
 x_mode = "pr"
 
+["dev-python/transmission-rpc"]
+source = "pypi"
+pypi = "transmission-rpc"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

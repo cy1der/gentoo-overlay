@@ -169,6 +169,11 @@ use_latest_release = true
 prefix = "v"
 x_mode = "pr"
 
+["dev-python/aiohttp-jinja2"]
+source = "pypi"
+pypi = "aiohttp-jinja2"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

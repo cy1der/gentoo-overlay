@@ -179,6 +179,11 @@ source = "pypi"
 pypi = "asyncclick"
 x_mode = "pr"
 
+["dev-python/av"]
+source = "pypi"
+pypi = "av"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

@@ -282,6 +282,12 @@ include_regex = '^\d+(\.\d+)+$'
 # CRATES follows Cargo.lock
 x_mode = "ai"
 
+["dev-python/pycambia"]
+source = "pypi"
+pypi = "pycambia"
+# CRATES and GIT_CRATES follow Cargo.lock
+x_mode = "ai"
+
 # --- issue: too heavy for a hosted runner, or needs a manual check ---------
 
 ["sci-libs/vtk"]

@@ -194,6 +194,11 @@ source = "pypi"
 pypi = "msgspec"
 x_mode = "pr"
 
+["dev-python/pyimgbox"]
+source = "pypi"
+pypi = "pyimgbox"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

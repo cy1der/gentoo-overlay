@@ -199,6 +199,11 @@ source = "pypi"
 pypi = "pyimgbox"
 x_mode = "pr"
 
+["dev-python/qbittorrent-api"]
+source = "pypi"
+pypi = "qbittorrent-api"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

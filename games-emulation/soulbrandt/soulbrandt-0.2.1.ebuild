@@ -63,7 +63,6 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}"/${PN}-0.2.0-system-libs.patch
 	"${FILESDIR}"/${PN}-0.2.0-no-self-update.patch
-	"${FILESDIR}"/${PN}-0.2.0-data-dir.patch
 )
 
 pkg_setup() {

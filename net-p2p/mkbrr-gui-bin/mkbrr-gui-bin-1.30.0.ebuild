@@ -8,7 +8,7 @@ inherit desktop xdg
 DESCRIPTION="Graphical interface for mkbrr, a torrent file creation and inspection tool"
 HOMEPAGE="https://mkbrr.com/ https://github.com/autobrr/mkbrr"
 SRC_URI="
-	https://github.com/autobrr/mkbrr/releases/download/v${PV}/mkbrr-gui_v${PV}_linux_amd64.tar.gz
+	https://github.com/autobrr/mkbrr/releases/download/v${PV}/mkbrr-gui_linux_amd64_v${PV}.tar.gz
 	https://raw.githubusercontent.com/autobrr/mkbrr/v${PV}/gui/build/appicon.png -> ${P}.png
 "
 S="${WORKDIR}"
@@ -30,7 +30,7 @@ RDEPEND="
 QA_PREBUILT="usr/bin/mkbrr-gui"
 
 src_unpack() {
-	unpack mkbrr-gui_v${PV}_linux_amd64.tar.gz
+	unpack mkbrr-gui_linux_amd64_v${PV}.tar.gz
 }
 
 src_install() {

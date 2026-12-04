@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Factorio
+Comment=Build and maintain factories
+Exec=factorio
+Icon=factorio
+Terminal=false
+Categories=Game;StrategyGame;

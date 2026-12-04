@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<doc>https://wiki.factorio.com/</doc>
+		<bugs-to>https://forums.factorio.com/viewforum.php?f=7</bugs-to>
+	</upstream>
+	<longdescription>Factorio is a game about building and maintaining factories.
+		The release tarball has to be downloaded by hand from factorio.com with
+		an account that owns the game, or the Space Age expansion for USE=space-age.
+	</longdescription>
+	<use>
+		<flag name="space-age">Install the Space Age build, which includes the
+			base game and the expansion, instead of the base game alone</flag>
+	</use>
+</pkgmetadata>

@@ -365,6 +365,12 @@ prefix = "v"
 # Packaged from a snapshot newer than the last tag; a new tag still needs a look
 x_mode = "issue"
 
+["games-strategy/factorio"]
+source = "regex"
+url = "https://factorio.com/api/latest-releases"
+regex = '"stable":\{[^}]*"expansion":"(\d+(?:\.\d+)+)"'
+x_mode = "issue"
+
 ["sec-keys/openpgp-keys-brave"]
 # The newest key or signature in the (unversioned) key file, as YYYYMMDD
 source = "cmd"

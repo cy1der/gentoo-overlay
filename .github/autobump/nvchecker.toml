@@ -377,3 +377,13 @@ source = "cmd"
 cmd = "wget -qO- https://brave-browser-downloads.s3.brave.com/keys/github-checksums-release.asc | gpg --batch --list-packets | grep -oE 'created [0-9]+' | cut -d' ' -f2 | sort -n | tail -n 1 | xargs -I{} date -u -d @{} +%Y%m%d"
 # A new key has to be checked against https://brave.com/signing-keys/ by hand
 x_mode = "issue"
+
+["media-sound/gelly"]
+source = "github"
+github = "Fingel/gelly"
+use_max_tag = true
+# Skip re-release tags such as v2.0.0-appimage2
+include_regex = '^v\d+(\.\d+)*$'
+prefix = "v"
+# CRATES follows Cargo.lock, which changes with every release
+x_mode = "ai"

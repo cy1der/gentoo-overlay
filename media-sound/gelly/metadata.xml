@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">Fingel/gelly</remote-id>
+		<bugs-to>https://github.com/Fingel/gelly/issues</bugs-to>
+		<changelog>https://github.com/Fingel/gelly/releases</changelog>
+	</upstream>
+	<longdescription>
+		Gelly is a lightweight GTK4/libadwaita music client for Jellyfin and
+		Subsonic-compatible servers such as Navidrome. It supports MPRIS,
+		lyrics, ReplayGain, gapless playback, transcoding, offline downloads,
+		playlists and a small command line interface for scripting a running
+		instance.
+	</longdescription>
+</pkgmetadata>

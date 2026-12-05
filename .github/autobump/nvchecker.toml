@@ -214,6 +214,13 @@ source = "pypi"
 pypi = "transmission-rpc"
 x_mode = "pr"
 
+["gui-apps/luciole"]
+source = "github"
+github = "noctalia-dev/luciole"
+use_latest_release = true
+prefix = "v"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

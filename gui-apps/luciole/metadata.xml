@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">noctalia-dev/luciole</remote-id>
+		<bugs-to>https://github.com/noctalia-dev/luciole/issues</bugs-to>
+		<changelog>https://github.com/noctalia-dev/luciole/releases</changelog>
+		<doc>https://docs.noctalia.dev</doc>
+	</upstream>
+	<longdescription>
+		Luciole is a native Wayland file manager from the Noctalia project,
+		built on its own rendering and UI library instead of GTK or Qt. It
+		offers grid, list and Miller column views, tabs, split view, previews
+		for images, video, text and PDF, archive handling, batch rename,
+		undo/redo, trash and network locations through GVfs, and an
+		xdg-desktop-portal file chooser backend.
+	</longdescription>
+</pkgmetadata>

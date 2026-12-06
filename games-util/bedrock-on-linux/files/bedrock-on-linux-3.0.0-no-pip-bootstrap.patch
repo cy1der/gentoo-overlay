@@ -1,0 +1,74 @@
+Portage provides the Python dependencies: never pip-install them into the
+user's site-packages (with --break-system-packages) when one is missing,
+unless BOL_NO_PIP=0 asks for it. Point at USE=gui instead of pip.
+
+--- a/bol/cli.py
++++ b/bol/cli.py
+@@ -318,19 +318,10 @@
+     # Only the toolkit itself is worth stopping for, and only when it really
+     # is absent: bol.gui bootstraps the rest (python-xlib) once it is
+     # imported, and works without it.
+-    if not deps.have("PySide6"):
+-        # The toolkit is about to be downloaded, before any window exists to
+-        # say so: a terminal gets the list of hosts first, and the window's
+-        # own first-run notice is told what was already fetched.
+-        from . import netpolicy
+-        if not netpolicy.decided():
+-            netpolicy.choose_in_terminal()
+-            os.environ["BOL_BOOTSTRAP_FETCHED"] = "1"
+     if not deps.have("PySide6") and "PySide6" in deps.ensure_gui_deps():
+         die("The launcher window needs the Qt toolkit (PySide6), which is "
+-            "not installed here and could not be installed automatically. "
+-            "Install it with pip, or use the AppImage, Flatpak, .deb or .rpm "
+-            f"— each of those carries it. `{APP} play` needs none of it.")
++            "not installed here. Emerge games-util/bedrock-on-linux with "
++            f"USE=gui to get it. `{APP} play` needs none of it.")
+     # The toolkit the launcher fetched itself also gets the system libraries
+     # Qt links and this host lacks (libgthread-2.0 on openSUSE, the xcb-util
+     # family on Ubuntu and Mint); a system or pip one is left as it is.
+--- a/bol/deps.py
++++ b/bol/deps.py
+@@ -225,7 +225,7 @@
+     missing = missing_login_deps()
+     if not missing or not install:
+         return missing
+-    if os.environ.get("BOL_NO_PIP") == "1":
++    if os.environ.get("BOL_NO_PIP", "1") == "1":
+         return missing
+     info(f"Installing Python dependencies for login: {', '.join(missing)} …")
+     if _pip_install(LOGIN_DEPS[m] for m in missing):
+@@ -607,7 +607,7 @@
+     """Ensure the GUI toolkit is importable; fetch it when missing and
+     allowed. Returns import-names still missing (empty == ready). Never raises."""
+     missing = missing_gui_deps()
+-    if not missing or not install or os.environ.get("BOL_NO_PIP") == "1":
++    if not missing or not install or os.environ.get("BOL_NO_PIP", "1") == "1":
+         return missing
+     info(f"Downloading the GUI toolkit (one-time): {', '.join(missing)} …")
+     reasons = []
+--- a/bol/doctor.py
++++ b/bol/doctor.py
+@@ -85,7 +85,7 @@
+     find rather than reporting it as ready.
+     """
+     if not deps.have("PySide6"):
+-        return "auto-installed on launch"
++        return "not installed (emerge with USE=gui)"
+     error = deps.gui_import_error()
+     if not error:
+         # Importing Qt does not load its X11 plugin, and a plugin that cannot
+--- a/tests/test_gui_toolkit_report.py
++++ b/tests/test_gui_toolkit_report.py
+@@ -52,10 +52,10 @@
+         self.assertIn("libxcb-cursor.so.0", summary)
+ 
+     def test_a_toolkit_that_is_not_installed_yet_is_not_a_failure(self):
+-        # The portable .pyz and a bare checkout install it on first launch.
++        # Built with USE=-gui: the command line works without it.
+         with mock.patch.object(deps, "have", return_value=False):
+             self.assertEqual(doctor.gui_toolkit_summary(),
+-                             "auto-installed on launch")
++                             "not installed (emerge with USE=gui)")
+ 
+     def test_an_installed_toolkit_that_cannot_load_names_the_library(self):
+         # What `have()` alone reported as "OK (GUI)" on the machine in #205,

@@ -42,7 +42,7 @@ RDEPEND="
 BDEPEND="!crossdev-mingw? ( dev-util/mingw64-toolchain )"
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.2.10-no-pip-bootstrap.patch
+	"${FILESDIR}"/${PN}-3.0.0-no-pip-bootstrap.patch
 )
 
 # Windows helpers that run inside the game's Wine prefix

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="launchpad">libfprint-2-tod1-elan</remote-id>
+	</upstream>
+	<longdescription>
+		ELAN's closed-source driver for the 04f3:0c4b fingerprint reader
+		(found in Lenovo laptops such as the ThinkPad E14 Gen 4), packaged by
+		Canonical. libfprint loads it from its tod-1 directory when built with
+		USE=tod, and it takes precedence over libfprint's own elan driver,
+		which also claims this device.
+	</longdescription>
+</pkgmetadata>

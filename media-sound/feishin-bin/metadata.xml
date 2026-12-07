@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">jeffvli/feishin</remote-id>
+		<bugs-to>https://github.com/jeffvli/feishin/issues</bugs-to>
+		<changelog>https://github.com/jeffvli/feishin/releases</changelog>
+	</upstream>
+	<longdescription>
+		Feishin is an Electron music player for Jellyfin, Navidrome and
+		OpenSubsonic-compatible servers. It plays through MPV or a built-in
+		web player, scrobbles to the server, shows synchronized lyrics, edits
+		Navidrome smart playlists and integrates with MPRIS.
+	</longdescription>
+</pkgmetadata>

@@ -41,6 +41,13 @@ use_latest_release = true
 prefix = "v"
 x_mode = "pr"
 
+["media-sound/feishin-bin"]
+source = "github"
+github = "jeffvli/feishin"
+use_latest_release = true
+prefix = "v"
+x_mode = "pr"
+
 ["games-util/millennium-bin"]
 source = "github"
 github = "SteamClientHomebrew/Millennium"

@@ -30,6 +30,29 @@ RDEPEND="
 
 QA_PREBUILT="usr/lib/millennium/*"
 
+src_prepare() {
+	default
+
+	# The update dialog tells users to pipe upstream's install.sh to bash
+	# (plus " -s -- --beta" on the beta channel); suggest emerge instead.
+	# These are string literals in the binary, so keep their lengths.
+	local old="curl -fsSL 'https://steambrew.app/install.sh' | bash"
+	local new blank
+	printf -v new "%-${#old}s" "emerge --oneshot --update ${CATEGORY}/${PN}"
+	printf -v blank "%13s" ""
+
+	local f
+	for f in libmillennium_x64.so libmillennium_x86.so; do
+		LC_ALL=C sed -i \
+			-e "s#curl -fsSL 'https://steambrew\.app/install\.sh' | bash#${new}#" \
+			-e "s#\x00 -s -- --beta\x00#\x00${blank}\x00#" \
+			"${f}" || die
+		if ! grep -qaF "${new}" "${f}" || grep -qaF -- " -s -- --beta" "${f}"; then
+			die "Failed to replace the update command in ${f}"
+		fi
+	done
+}
+
 src_install() {
 	insinto /usr/lib/millennium
 	exeinto /usr/lib/millennium

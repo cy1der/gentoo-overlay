@@ -228,6 +228,13 @@ use_latest_release = true
 prefix = "v"
 x_mode = "pr"
 
+["sys-apps/xdg-desktop-portal-umbriel"]
+source = "github"
+github = "noctalia-dev/xdg-desktop-portal-umbriel"
+use_latest_release = true
+prefix = "v"
+x_mode = "pr"
+
 # --- ai: patches, vendored crates or bundled deps ----------------------------
 
 ["net-vpn/proton-vpn-daemon"]

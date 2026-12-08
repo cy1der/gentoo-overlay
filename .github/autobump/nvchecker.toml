@@ -228,6 +228,13 @@ use_latest_release = true
 prefix = "v"
 x_mode = "pr"
 
+["gui-wm/umbriel"]
+source = "github"
+github = "noctalia-dev/umbriel"
+use_latest_release = true
+prefix = "v"
+x_mode = "pr"
+
 ["sys-apps/xdg-desktop-portal-umbriel"]
 source = "github"
 github = "noctalia-dev/xdg-desktop-portal-umbriel"

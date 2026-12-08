@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">noctalia-dev/umbriel</remote-id>
+		<bugs-to>https://github.com/noctalia-dev/umbriel/issues</bugs-to>
+		<changelog>https://github.com/noctalia-dev/umbriel/releases</changelog>
+		<doc>https://docs.noctalia.dev/umbriel/</doc>
+	</upstream>
+	<longdescription>
+		Umbriel is a wlroots-based Wayland compositor from the Noctalia
+		project. It offers scrolling, dwindle, master and stacking layouts
+		per workspace, tab groups, scratchpads, per-output workspaces, an
+		overview, window and layer rules, blur, shadows, animations and
+		custom GLSL effects, HDR, VRR and tearing, Xwayland, a live-reloaded
+		TOML configuration and IPC.
+	</longdescription>
+	<use>
+		<flag name="jemalloc">Use <pkg>dev-libs/jemalloc</pkg> to keep the long-running compositor's heap compact</flag>
+		<flag name="screencast">Pull in <pkg>sys-apps/xdg-desktop-portal-umbriel</pkg> for screen sharing, screenshots, input capture and global shortcuts</flag>
+		<flag name="systemd">Read the systemd-localed keymap for keyboards without an XKB configuration</flag>
+	</use>
+</pkgmetadata>

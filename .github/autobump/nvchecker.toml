@@ -176,6 +176,13 @@ use_latest_release = true
 prefix = "v"
 x_mode = "pr"
 
+["dev-util/apktool-bin"]
+source = "github"
+github = "iBotPeaches/Apktool"
+use_latest_release = true
+prefix = "v"
+x_mode = "pr"
+
 ["dev-python/aiohttp-jinja2"]
 source = "pypi"
 pypi = "aiohttp-jinja2"

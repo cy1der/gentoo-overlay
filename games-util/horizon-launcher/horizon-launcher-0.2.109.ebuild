@@ -231,6 +231,8 @@ CRATES="
 	getrandom@0.3.4
 	getrandom@0.4.3
 	gif@0.14.2
+	gilrs-core@0.6.8
+	gilrs@0.11.2
 	gimli@0.33.0
 	gimli@0.34.0
 	gl_generator@0.14.0
@@ -306,6 +308,8 @@ CRATES="
 	imagesize@0.14.0
 	imgref@1.12.3
 	indexmap@2.14.2
+	inotify-sys@0.1.8
+	inotify@0.11.5
 	inout@0.1.4
 	interpolate_name@0.2.4
 	inventory@0.3.25
@@ -336,6 +340,7 @@ CRATES="
 	libm@0.2.16
 	libmimalloc-sys@0.1.49
 	libredox@0.1.25
+	libudev-sys@0.1.4
 	linebender_resource_handle@0.1.1
 	link-section@0.19.3
 	linktime-proc-macro@0.2.3
@@ -411,6 +416,7 @@ CRATES="
 	objc2-encode@4.1.0
 	objc2-foundation@0.2.2
 	objc2-foundation@0.3.2
+	objc2-io-kit@0.3.2
 	objc2-io-surface@0.3.2
 	objc2-metal@0.2.2
 	objc2-metal@0.3.2
@@ -695,6 +701,7 @@ CRATES="
 	utf8parse@0.2.2
 	uuid@1.28.0
 	v_frame@0.3.9
+	vec_map@0.8.2
 	version_check@0.9.5
 	vswhom-sys@0.1.3
 	vswhom@0.1.0
@@ -888,6 +895,7 @@ KEYWORDS="~amd64"
 DEPEND="
 	media-libs/fontconfig
 	media-libs/freetype
+	virtual/libudev:=
 	x11-libs/libxcb:=
 	x11-libs/libxkbcommon[X]
 "

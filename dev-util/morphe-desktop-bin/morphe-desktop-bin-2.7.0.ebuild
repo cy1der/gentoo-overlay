@@ -11,9 +11,9 @@ MY_JAR="${MY_PN}-${PV}-all.jar"
 # The GUI needs these at run time. Upstream's launcher downloads them on first
 # start; install them instead. Versions come from BootstrapConstants in the
 # release jar, src_unpack checks they match.
-SKIKO_PV="0.150.2"
+SKIKO_PV="0.156.1"
 JNA_PV="5.19.1"
-OSHI_PV="7.8.0"
+OSHI_PV="7.8.1"
 
 MAVEN="https://repo1.maven.org/maven2"
 

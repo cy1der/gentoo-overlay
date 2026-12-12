@@ -1,18 +1,13 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-# This is a copy of dev-python/av-19.0.2::guru
-
 EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
 
-inherit distutils-r1
-
-MY_PN="PyAV"
-MY_P=${MY_PN}-${PV}
+inherit distutils-r1 pypi
 
 DESCRIPTION="Pythonic bindings for FFmpeg's libraries"
 HOMEPAGE="
@@ -25,10 +20,9 @@ if [[ ${PV} == *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/PyAV-Org/PyAV.git"
 else
-	# pypi misses documentation
-	SRC_URI="https://github.com/PyAV-Org/PyAV/archive/v${PV}.tar.gz -> ${P}.gh.tar.gz"
+	# the GitHub tarball lacks the Cython sources generated from Nim
+	SRC_URI="$(pypi_sdist_url)"
 	KEYWORDS="~amd64"
-	S=${WORKDIR}/${MY_P}
 fi
 
 LICENSE="BSD"
@@ -54,7 +48,7 @@ RDEPEND="
 # tests use network
 RESTRICT="test"
 
-DOCS=( README.md {AUTHORS,CHANGELOG}.rst )
+DOCS=( README.md AUTHORS.rst )
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest

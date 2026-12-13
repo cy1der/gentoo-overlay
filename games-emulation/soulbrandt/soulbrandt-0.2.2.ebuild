@@ -6,6 +6,7 @@ EAPI=8
 # The same major version as the clang upstream's setup downloads to compile the game
 LLVM_COMPAT=( 22 )
 PYTHON_COMPAT=( python3_{12..14} )
+DOBBY_COMMIT="5dfc8546954ce3b3198132ab13fddb89ee92cdd7"
 RMLUI_COMMIT="ba95ffe8bfb6370efb2cdcca927eaad4710c5413"
 
 inherit cmake desktop edo flag-o-matic llvm-r2 python-single-r1 toolchain-funcs xdg
@@ -13,10 +14,11 @@ inherit cmake desktop edo flag-o-matic llvm-r2 python-single-r1 toolchain-funcs 
 DESCRIPTION="Demon's Souls recompiled from your own PS3 copy, running natively"
 HOMEPAGE="https://github.com/JonathanDC64/Soulbrandt"
 SRC_URI="
-	https://github.com/JonathanDC64/Soulbrandt/releases/download/v${PV}/DemonsSoulsRecomp-${PV}-source.zip
+	https://github.com/JonathanDC64/Soulbrandt/releases/download/v${PV}/Soulbrandt-${PV}-source.zip
+	https://github.com/jmpews/Dobby/archive/${DOBBY_COMMIT}.tar.gz -> Dobby-${DOBBY_COMMIT:0:8}.tar.gz
 	https://github.com/mikke89/RmlUi/archive/${RMLUI_COMMIT}.tar.gz -> RmlUi-${RMLUI_COMMIT:0:8}.tar.gz
 "
-S="${WORKDIR}/DemonsSoulsRecomp-${PV}"
+S="${WORKDIR}/Soulbrandt-${PV}"
 CMAKE_USE_DIR="${S}/port"
 
 LICENSE="MIT"
@@ -115,6 +117,7 @@ src_configure() {
 		-DDES_SPLIT_FREESTANDING=ON
 		-DDES_VKD3D=ON
 		-DFETCHCONTENT_FULLY_DISCONNECTED=ON
+		-DFETCHCONTENT_SOURCE_DIR_DOBBY="${WORKDIR}"/Dobby-${DOBBY_COMMIT}
 		-DFETCHCONTENT_SOURCE_DIR_RMLUI="${WORKDIR}"/RmlUi-${RMLUI_COMMIT}
 		-DFETCHCONTENT_SOURCE_DIR_STB="${ESYSROOT}"/usr/include/stb
 		-DPS3RECOMP_BUILD_DIR="${WORKDIR}"/runtime_build

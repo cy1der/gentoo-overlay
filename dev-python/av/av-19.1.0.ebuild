@@ -32,7 +32,7 @@ IUSE="examples"
 
 BDEPEND="
 	virtual/pkgconfig
-	>=dev-python/cython-3.1.0[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.3.0[${PYTHON_USEDEP}]
 	test? (
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/pillow[${PYTHON_USEDEP}]
@@ -62,6 +62,13 @@ EPYTEST_DESELECT=(
 
 src_prepare() {
 	default
+
+	# generated/ has no __init__ files, so Cython would take cimports of av.*
+	# from an installed older av (which ships .pxd files) instead
+	local f
+	for f in av/{,*/}__init__.pxd; do
+		cp "${f}" "generated/${f}" || die
+	done
 
 	# package directory must be deleted due to C ext.
 	# use PV instead of reading from pkg. dir.

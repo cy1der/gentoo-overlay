@@ -40,17 +40,18 @@ COMMON_DEPEND="
 	x11-libs/xcb-util-wm
 	jemalloc? ( dev-libs/jemalloc:= )
 	lcms? ( media-libs/lcms:2 )
-	systemd? ( >=sys-apps/systemd-243:= )
 "
 DEPEND="
 	${COMMON_DEPEND}
 	dev-cpp/nlohmann_json
 	>=dev-libs/wayland-protocols-1.47
 "
+# libsystemd is dlopen()ed at runtime for systemd-localed keymaps
 RDEPEND="
 	${COMMON_DEPEND}
 	x11-base/xwayland
 	x11-misc/xkeyboard-config
+	systemd? ( >=sys-apps/systemd-243 )
 	screencast? ( sys-apps/xdg-desktop-portal-umbriel )
 "
 BDEPEND="
@@ -70,7 +71,7 @@ src_configure() {
 	local emesonargs=(
 		$(meson_feature jemalloc)
 		$(meson_feature lcms lcms2)
-		$(meson_feature systemd localed)
+		-Dinit=$(usex systemd all dinit)
 		$(meson_feature test tests)
 		-Dharness=disabled
 		-Dtracy=disabled

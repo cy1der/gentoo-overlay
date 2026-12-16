@@ -436,7 +436,7 @@ IUSE="test"
 RESTRICT="bindist mirror !test? ( test )"
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-5.8.7-remove-calls-to-apt.patch
+	"${FILESDIR}"/${PN}-7.0.0-remove-calls-to-apt.patch
 )
 
 DEPEND="

@@ -1,12 +1,19 @@
 --- a/proton/vpn/backend/networkmanager/killswitch/default/nmkillswitch.py
 +++ b/proton/vpn/backend/networkmanager/killswitch/default/nmkillswitch.py
-@@ -101,25 +101,4 @@
+@@ -110,32 +110,4 @@
              logger.error("NetworkManager is not running.")
              return False
  
 -        # libnetplan0 is the first version that is present in Ubuntu 22.04. In Ubuntu 24.04
 -        # the package name changes to libnetplan1, and it's not compatible with this kill
 -        # switch implementation when IPv6 is disabled via the ipv6.disabled kernel option.
+-        # FIXME: this adds a delay before creating the connection.  # pylint: disable=fixme
+-        # `apt show` takes 0.2-1 s on Ubuntu, depending on the configured apt sources
+-        # (measured on a fresh 26.04 VM and on a dev machine), and blocks the event loop.
+-        # It runs on every kill switch selection (before each connection and after each
+-        # disconnection), only to log a warning. `dpkg-query -W -f='${Version}' libnetplan1`
+-        # takes 10-30 ms (and reports the installed version, not the candidate), and the
+-        # check could run once per process.
 -        try:
 -            result = subprocess.run(
 -                ["/usr/bin/apt", "show", "libnetplan1"],
@@ -28,13 +35,20 @@
          return True
 --- a/proton/vpn/backend/networkmanager/killswitch/wireguard/wgkillswitch.py
 +++ b/proton/vpn/backend/networkmanager/killswitch/wireguard/wgkillswitch.py
-@@ -114,25 +114,4 @@
+@@ -115,32 +115,4 @@
              logger.error("NetworkManager is not running.")
              return False
  
 -        # libnetplan0 is the first version that is present in Ubuntu 22.04. In Ubuntu 24.04
 -        # the package name changes to libnetplan1, and it's not compatible with this kill
 -        # switch implementation when IPv6 is disabled via the ipv6.disabled kernel option.
+-        # FIXME: this adds a delay before creating the connection.  # pylint: disable=fixme
+-        # `apt show` takes 0.2-1 s on Ubuntu, depending on the configured apt sources
+-        # (measured on a fresh 26.04 VM and on a dev machine), and blocks the event loop.
+-        # It runs on every kill switch selection (before each connection and after each
+-        # disconnection), only to log a warning. `dpkg-query -W -f='${Version}' libnetplan1`
+-        # takes 10-30 ms (and reports the installed version, not the candidate), and the
+-        # check could run once per process.
 -        try:
 -            result = subprocess.run(
 -                ["/usr/bin/apt", "show", "libnetplan1"],
@@ -54,4 +68,3 @@
 -                    break
 -
          return True
-Only in b/proton/vpn/backend/networkmanager/killswitch/wireguard: wgkillswitch.py.orig

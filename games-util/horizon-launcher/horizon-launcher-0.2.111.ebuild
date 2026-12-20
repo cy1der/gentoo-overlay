@@ -343,7 +343,6 @@ CRATES="
 	libfuzzer-sys@0.4.13
 	libloading@0.8.9
 	libm@0.2.16
-	libmimalloc-sys@0.1.49
 	libredox@0.1.25
 	libudev-sys@0.1.4
 	linebender_resource_handle@0.1.1
@@ -390,7 +389,9 @@ CRATES="
 	multiversion@0.8.1
 	multiversion_no_op@1.0.0
 	naga-types@30.0.2
+	naga-types@31.0.1
 	naga@30.0.2
+	naga@31.0.1
 	ndk-sys@0.6.0+11769913
 	new_debug_unreachable@1.0.6
 	nix@0.31.4

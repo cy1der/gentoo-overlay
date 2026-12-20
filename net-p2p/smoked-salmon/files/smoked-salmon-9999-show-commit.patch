@@ -1,0 +1,113 @@
+diff --git a/src/salmon/cross_upload.py b/src/salmon/cross_upload.py
+index 47768f7..48b658e 100644
+--- a/src/salmon/cross_upload.py
++++ b/src/salmon/cross_upload.py
+@@ -61,7 +61,7 @@ from salmon.errors import (
+ from salmon.images import HOSTS, image_host_for_tracker
+ from salmon.images import red as red_images
+ from salmon.placement import PlacedFolders, PlacementDeclined
+-from salmon.release_notification import get_version
++from salmon.release_notification import get_commit, get_version
+ from salmon.tagger.audio_info import gather_audio_info
+ from salmon.tagger.tags import gather_tags
+ from salmon.trackers.base import LOG_MAX_PAGES, BaseGazelleApi, TagRules
+@@ -836,10 +836,14 @@ def _source_header(torrent: dict[str, Any], source: "BaseGazelleApi", target: "B
+     name = html.unescape(torrent.get("username") or "the original uploader")
+     uploader = f"[url={source.base_url}/user.php?id={torrent['userId']}]{name}[/url]" if torrent.get("userId") else name
+     source_url = f"{source.base_url}/torrents.php?torrentid={torrent['id']}"
++    if commit := get_commit():
++        signature = f"[url={UPSTREAM_URL}/commit/{commit}]smoked-salmon[/url] {commit}"
++    else:
++        signature = f"[url={UPSTREAM_URL}]smoked-salmon[/url] v{get_version()}"
+     return (
+         f"[align=center][size=3][b]{source.site_code} → {target.site_code}[/b][/size]\n"
+         f"[size=1]Original upload by {uploader} · [url={source_url}]View source torrent[/url]\n"
+-        f"Cross-uploaded with [url={UPSTREAM_URL}]smoked-salmon[/url] v{get_version()}[/size][/align]"
++        f"Cross-uploaded with {signature}[/size][/align]"
+     )
+ 
+ 
+diff --git a/src/salmon/release_notification.py b/src/salmon/release_notification.py
+index ae7e879..0f0336b 100644
+--- a/src/salmon/release_notification.py
++++ b/src/salmon/release_notification.py
+@@ -9,6 +9,8 @@ from packaging.version import Version
+ import salmon
+ 
+ LOCAL_VERSION_FILE = Path(__file__).parent / "data" / "version.toml"
++# The short hash of the commit salmon was built from, written by a packager that builds from git.
++LOCAL_COMMIT_FILE = Path(__file__).parent / "data" / "commit"
+ REMOTE_VERSION_URL = (
+     "https://raw.githubusercontent.com/smokin-salmon/smoked-salmon/refs/heads/master/src/salmon/data/version.toml"
+ )
+@@ -75,6 +77,18 @@ def get_version() -> str | None:
+         return None
+ 
+ 
++def get_commit() -> str | None:
++    """Returns the commit this salmon was built from, if its packager recorded one.
++
++    Returns:
++        The short commit hash, or None if the commit file is missing or empty.
++    """
++    try:
++        return LOCAL_COMMIT_FILE.read_text().strip() or None
++    except FileNotFoundError:
++        return None
++
++
+ def _get_remote_version_data(url: str) -> VersionData | None:
+     """Fetches and parses the remote version file.
+ 
+@@ -123,7 +137,7 @@ def _show_release_notification() -> None:
+         click.secho("Version file not found.", fg="red")
+         return
+ 
+-    click.secho(f"Local Version: {local_version}", fg="yellow")
++    click.secho(f"Local Version: {get_commit() or local_version}", fg="yellow")
+ 
+     remote_data = _get_remote_version_data(REMOTE_VERSION_URL)
+     if not remote_data:
+diff --git a/src/salmon/uploader/description.py b/src/salmon/uploader/description.py
+index 0f9e662..e29595e 100644
+--- a/src/salmon/uploader/description.py
++++ b/src/salmon/uploader/description.py
+@@ -17,6 +17,7 @@ from salmon.common.strings import (
+     reaches_various_threshold,
+     strip_numbered_suffixes,
+ )
++from salmon.release_notification import get_commit
+ from salmon.tagger.combine import _extract_remixers_from_title
+ from salmon.tagger.pre_data import parse_artists
+ from salmon.uploader.description_context import (
+@@ -371,6 +372,8 @@ async def ask_torrent_notes() -> str | None:
+ def upload_footer() -> str:
+     """The line every torrent description salmon writes ends with."""
+     salmon = salmon_info()
++    if commit := get_commit():
++        return f"[hr]Uploaded with [url={salmon.url}/commit/{commit}][b]smoked-salmon[/b] {commit}[/url]"
+     return f"[hr]Uploaded with [url={salmon.url}][b]smoked-salmon[/b] v{salmon.version}[/url]"
+ 
+ 
+diff --git a/src/salmon/webui/server.py b/src/salmon/webui/server.py
+index 96e8eda..d0439a3 100644
+--- a/src/salmon/webui/server.py
++++ b/src/salmon/webui/server.py
+@@ -36,7 +36,7 @@ from salmon.config.validations import CONVERSION_KINDS
+ from salmon.constants import OPTIONAL_TOOLS, REQUIRED_TOOLS, SOURCES, TAG_ENCODINGS
+ from salmon.errors import ScrapeError
+ from salmon.images.files import MAX_IMAGE_BYTES
+-from salmon.release_notification import get_version
++from salmon.release_notification import get_commit, get_version
+ from salmon.trackers import account
+ from salmon.uploader.description_samples import SAMPLES
+ from salmon.webui import kinds, output, paths  # kinds also registers the job kinds (test_webui_server_registers_kinds)
+@@ -270,7 +270,7 @@ async def dashboard(request: web.Request) -> web.Response:
+     return _filtered(
+         request,
+         {
+-            "version": get_version(),
++            "version": get_commit() or get_version(),
+             "trackers": list(salmon.trackers.tracker_list),
+             "roots": folders["roots"],
+             "tmp": folders["tmp"],

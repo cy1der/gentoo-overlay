@@ -4,6 +4,9 @@ naming and binary packages.
 
 When bumping a package:
 - Copy the latest ebuild to the new version; don't edit the old one.
+- Never copy from a live (`-9999`) ebuild. If the bump changes dependencies,
+  carry them over to the live ebuild in a separate commit
+  (`chore(<cat>/<pn>): update 9999 dependencies for <new>`).
 - Keep keywords as testing (`~arch`); `-bin` packages keep `-*` and only list
   the arches upstream ships.
 - Regenerate the Manifest with `pkgdev manifest` and check with

@@ -34,9 +34,11 @@ Closes #17
 | Scenario                         | Example                                                          |
 | -------------------------------- | ---------------------------------------------------------------- |
 | New package                      | `feat(net-p2p/mkbrr-bin): new ebuild`                            |
+| New live ebuild                  | `feat(net-p2p/smoked-salmon): new live ebuild`                   |
 | Version bump                     | `chore(gui-apps/monique): version 0.8.3`                         |
 | Pull changes from `::gentoo`     | `chore(sci-libs/vtk): python 3.14 and new patch from ::gentoo`   |
 | Drop an old version              | `chore(gui-apps/monique): drop 0.6.7`                            |
+| Live ebuild follows a release    | `chore(net-p2p/smoked-salmon): update 9999 dependencies for 0.27.0` |
 | Remove a package                 | `chore(media-libs/libnoise): remove package`                     |
 | Missing dependencies             | `fix(dev-python/proton-vpn-api-core): add missing runtime dependencies` |
 | Build failure                    | `fix(media-gfx/f3d): fix failure to prepare when VTK was compiled with CUDA` |
@@ -82,6 +84,18 @@ Closes #17
 - Prebuilt upstream binaries use the `-bin` suffix (e.g. `igir-bin`)
 - Set `KEYWORDS="-* ~amd64 ..."` to list only the arches upstream ships,
   set `RESTRICT="strip"`, and list the installed binaries in `QA_PREBUILT`
+
+### Live ebuilds
+
+- Name them `${PN}-9999.ebuild`, fetch with `git-r3` (`EGIT_REPO_URI`) and
+  set no `KEYWORDS`
+- Only add one next to a release ebuild: autobump reads the version from the
+  releases and never bumps or drops the live ebuild
+- Name its patches `${PN}-9999-<short-description>.patch`
+- Keep its dependencies at least as new as the newest release's. Autobump
+  carries dependency changes into it in a separate commit (see the table
+  above); do the same when bumping by hand
+- Other changes to it use the usual messages (`fix(...)`, `chore(...)`)
 
 ## Automated bumps
 

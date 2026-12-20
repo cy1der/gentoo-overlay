@@ -1109,6 +1109,13 @@ def publish_result(result_dir, item, res):
     if ai:
         message += f"\n\n{CLAUDE_TRAILER}"
     commits = [(result_dir / "bump.patch", message)]
+    # Only written when Claude carried dependency changes into a live ebuild
+    live = result_dir / "live.patch"
+    if live.exists() and live.stat().st_size:
+        live_message = f"chore({cp}): update 9999 dependencies for {new}"
+        if ai:
+            live_message += f"\n\n{CLAUDE_TRAILER}"
+        commits.append((live, live_message))
     drop = result_dir / "drop.patch"
     if drop.exists() and drop.stat().st_size:
         commits.append((drop, f"chore({cp}): drop {old}"))

@@ -81,6 +81,13 @@ pkg_opts() {
 		|| return 1
 	opts=(--oneshot --usepkg-exclude "${cp}" --buildpkg-exclude "${cp}")
 	echo "${cp} verify-sig" > /etc/portage/package.use/zz-under-test || return 1
+	# A live ebuild has no KEYWORDS. Only unmask the atom under test, so the
+	# dependencies still resolve to what users get with ~amd64.
+	if [[ $1 == *-9999* ]]; then
+		echo "$1 **" > /etc/portage/package.accept_keywords/zz-under-test || return 1
+	else
+		rm -f /etc/portage/package.accept_keywords/zz-under-test || return 1
+	fi
 }
 
 # Installs only what building and installing one version needs (DEPEND,
@@ -367,7 +374,10 @@ job() {
 	local main
 	main=$(git rev-parse -q --verify origin/main || git rev-parse HEAD)
 	git add -A -- "${cp}"
-	git diff --cached --binary "${main}" -- "${cp}" > "${OUT}/bump.patch"
+	# Dependency changes Claude carried into a live ebuild get their own commit
+	local live="${cp}/*-9999.ebuild"
+	git diff --cached --binary "${main}" -- "${cp}" ":(exclude,glob)${live}" > "${OUT}/bump.patch"
+	git diff --cached --binary "${main}" -- ":(glob)${live}" > "${OUT}/live.patch"
 	if [[ ${status} != failed && ${drop_old} == true ]]; then
 		git commit -q -m "tmp: bump"
 		if "${AUTOBUMP[@]}" drop "${cp}" "${old}" >> "${OUT}/build.log" 2>&1; then

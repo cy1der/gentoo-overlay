@@ -196,6 +196,24 @@ overlay. It reports as errors: entries for packages that are gone, unknown
 to you. CI runs it on every PR (also when only `nvchecker.toml` changed), and
 check runs it daily, so changes pushed straight to `main` are caught too.
 
+## Live ebuilds
+
+A package can have a live ebuild (`-9999`, git-r3) next to its releases
+(`net-p2p/smoked-salmon`). Autobump works on the releases and leaves the live
+ebuild out:
+
+- check reads the current version from the release ebuilds only, and lint
+  needs one (an entry for a package with only a live ebuild is an error).
+- bump copies the newest release, never the live ebuild, and never drops it.
+- When Claude changes the dependencies of the new version, it carries them
+  over to the live ebuild too (see `prompt.md`). Publish commits that
+  separately, after the version: `chore(<cat>/<pn>): update 9999 dependencies
+  for <new>`. A mechanical bump leaves the live ebuild alone.
+- The container only accepts `~amd64`, so `gentoo.sh` accepts `**` for a live
+  atom under test, and only for that atom. Its dependencies still resolve to
+  what users get. CI builds it from upstream's default branch whenever a PR
+  changes it.
+
 ## Running it
 
 - **Schedule:** daily at 06:17 UTC.

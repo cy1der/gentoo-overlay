@@ -75,6 +75,13 @@ Rules:
   (`info` findings such as `PythonCompatUpdate` are fine).
 - Otherwise stay within the bump: don't change other ebuilds or add unrelated
   files. List other problems you notice in your summary instead.
+- The one exception is a live ebuild (`{{ATOM}}-9999`), if the package has
+  one. It builds upstream's default branch, which already has everything
+  {{NEW}} has, so carry the dependency and `PYTHON_COMPAT` changes you made to
+  {{NEW}} over to it. Never remove anything from it that {{NEW}} lacks, and
+  leave its patches and phase functions alone. Check it with
+  `pkgcheck scan --exit error,warning,style -- '{{ATOM}}'`; there's no need to
+  build it (CI does). Its changes are committed separately from the bump.
 - You can't change the container's configuration (permissions,
   `/etc/portage`, users). If the environment itself is broken, stop and say
   so in your summary. `emerge` already accepts `~amd64` dependencies from

@@ -353,11 +353,11 @@ x_mode = "ai"
 # --- issue: too heavy for a hosted runner, or needs a manual check ---------
 
 ["sci-libs/vtk"]
-source = "github"
-github = "Kitware/VTK"
-use_max_tag = true
-include_regex = '^v\d+(\.\d+)*$'
-prefix = "v"
+# The GitHub tag comes days before vtk.org has the tarballs SRC_URI needs;
+# the download page lists a release with all of them
+source = "regex"
+url = "https://vtk.org/download/"
+regex = 'files/release/\d+\.\d+/VTK-(\d+(?:\.\d+)+)\.tar\.gz'
 x_mode = "issue"
 
 ["media-libs/openusd"]

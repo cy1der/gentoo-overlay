@@ -13,7 +13,7 @@ MY_JAR="${MY_PN}-${PV}-all.jar"
 # release jar, src_unpack checks they match.
 SKIKO_PV="0.156.1"
 JNA_PV="5.19.1"
-OSHI_PV="7.8.1"
+OSHI_PV="7.9.0"
 
 MAVEN="https://repo1.maven.org/maven2"
 

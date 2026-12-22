@@ -59,15 +59,16 @@ RDEPEND="
 	' python3_13)
 "
 
-PATCHES=(
-	"${FILESDIR}"/${PN}-9999-show-commit.patch
-)
+python_install() {
+	distutils-r1_python_install
 
-src_prepare() {
-	distutils-r1_src_prepare
-
-	# Shown instead of the version from version.toml, see the patch
-	echo "${EGIT_VERSION:0:7}" > src/salmon/data/commit || die
+	# salmon shows the commit of a git install in its version (0.26.0+alpha.dfff99a)
+	# and reads it from PEP 610 metadata, which the wheel install doesn't write
+	local distinfo=( "${D}$(python_get_sitedir)"/salmon-*.dist-info )
+	[[ -d ${distinfo[0]} ]] || die "salmon dist-info not found"
+	cat > "${distinfo[0]}"/direct_url.json <<-EOF || die
+		{"url": "${EGIT_REPO_URI}", "vcs_info": {"vcs": "git", "commit_id": "${EGIT_VERSION}"}}
+	EOF
 }
 
 pkg_postinst() {

@@ -61,6 +61,8 @@ CRATES="
 	av-scenechange@0.14.1
 	av1-grain@0.2.5
 	avif-serialize@0.8.9
+	aws-lc-rs@1.20.0
+	aws-lc-sys@0.48.0
 	backtrace@0.3.77
 	base64@0.22.1
 	base64@0.23.1
@@ -113,6 +115,7 @@ CRATES="
 	clap_complete@4.6.12
 	clap_derive@4.6.9
 	clap_lex@1.1.2
+	cmake@0.1.58
 	cobs@0.3.0
 	cocoa-foundation@0.1.2
 	cocoa@0.25.0
@@ -448,6 +451,8 @@ CRATES="
 	oorandom@11.1.5
 	opaque-debug@0.3.1
 	open@5.4.5
+	openssl-probe@0.1.6
+	openssl-probe@0.2.2
 	option-ext@0.2.0
 	ordered-float@5.5.1
 	ordered-stream@0.2.0
@@ -564,6 +569,9 @@ CRATES="
 	rustc_version@0.4.1
 	rustix-linux-procfs@0.1.1
 	rustix@1.1.6
+	rustls-native-certs@0.7.3
+	rustls-native-certs@0.8.5
+	rustls-pemfile@2.2.0
 	rustls-pki-types@1.16.0
 	rustls-webpki@0.103.17
 	rustls@0.23.49
@@ -573,6 +581,7 @@ CRATES="
 	ruzstd@0.9.1
 	ryu@1.0.23
 	same-file@1.0.6
+	schannel@0.1.30
 	schemars@1.2.3
 	schemars_derive@1.2.3
 	scoped-tls@1.0.1
@@ -881,7 +890,7 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
-inherit cargo desktop shell-completion xdg
+inherit cargo desktop flag-o-matic shell-completion xdg
 
 DESCRIPTION="Launcher for Horizon, Minecraft: Java Edition rewritten in Rust"
 HOMEPAGE="
@@ -918,6 +927,7 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
+	app-misc/ca-certificates
 	dev-libs/wayland
 	media-libs/libglvnd
 	media-libs/vulkan-loader
@@ -935,6 +945,12 @@ src_unpack() {
 		rm -r "${WORKDIR}/${P}" || die
 		mv "${dir[0]}" "${WORKDIR}/${P}" || die
 	fi
+}
+
+src_configure() {
+	# aws-lc-sys builds a static C library that rustc cannot link with LTO
+	filter-lto
+	cargo_src_configure
 }
 
 src_compile() {

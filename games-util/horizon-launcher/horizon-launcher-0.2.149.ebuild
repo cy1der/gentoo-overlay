@@ -245,7 +245,6 @@ CRATES="
 	glutin_wgl_sys@0.6.1
 	gpu-allocator@0.28.0
 	gpui-fast-apple@0.1.15
-	gpui-fast-linux@0.1.15
 	gpui-fast-macos@0.1.15
 	gpui-fast-macros@0.1.15
 	gpui-fast-platform@0.1.15
@@ -890,6 +889,10 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
+declare -A GIT_CRATES=(
+	[gpui-fast-linux]='https://github.com/horizon-rust/gpui-fast;7d6482e88564f1feffbe600a37873a09daa716d3;gpui-fast-%commit%'
+)
+
 inherit cargo desktop flag-o-matic shell-completion xdg
 
 DESCRIPTION="Launcher for Horizon, Minecraft: Java Edition rewritten in Rust"
@@ -945,6 +948,17 @@ src_unpack() {
 		rm -r "${WORKDIR}/${P}" || die
 		mv "${dir[0]}" "${WORKDIR}/${P}" || die
 	fi
+}
+
+src_prepare() {
+	default
+
+	# The eclass cannot redirect a git dependency declared in [patch.crates-io],
+	# so point it at the unpacked source directly
+	local commit=${GIT_CRATES[gpui-fast-linux]#*;}
+	local path="${WORKDIR}/gpui-fast-${commit%;*}"
+	sed -i "/^gpui-fast-linux = /s|git = .*\"|path = \"${path}\"|" Cargo.toml || die
+	grep -qF "path = \"${path}\"" Cargo.toml || die "failed to redirect gpui-fast-linux"
 }
 
 src_configure() {

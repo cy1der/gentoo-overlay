@@ -1,0 +1,22 @@
+Do not strip the extension or force link-time optimization; both are up to
+the user's toolchain settings.
+
+--- a/setup.py
++++ b/setup.py
+@@ -397,15 +397,7 @@
+         compile_args = ["-fvisibility=hidden"]
+         level = [] if chosen else ["-O2"]
+         compile_args += level
+-        # Without the names of the thousands of static functions, which are
+-        # about a quarter of the file.
+-        link_args = ["-Wl,-x,-S" if sys.platform == "darwin" else "-Wl,--strip-all"]
+-        # Link-time optimization drops what one module leaves unused and
+-        # shares code between them.
+-        if self.accepts(["-flto"]):
+-            compile_args.append("-flto")
+-            link_args += ["-flto", *level]
+-        return compile_args, link_args
++        return compile_args, []
+
+     def build_extension(self, ext):
+         module_macros = getattr(ext, "module_macros", None)

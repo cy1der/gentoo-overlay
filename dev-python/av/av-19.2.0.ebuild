@@ -7,7 +7,7 @@ DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
 
-inherit distutils-r1 pypi
+inherit distutils-r1 multiprocessing pypi
 
 DESCRIPTION="Pythonic bindings for FFmpeg's libraries"
 HOMEPAGE="
@@ -20,7 +20,7 @@ if [[ ${PV} == *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/PyAV-Org/PyAV.git"
 else
-	# the GitHub tarball lacks the Cython sources generated from Nim
+	# the GitHub tarball lacks the C sources generated from Nim
 	SRC_URI="$(pypi_sdist_url)"
 	KEYWORDS="~amd64"
 fi
@@ -32,7 +32,6 @@ IUSE="examples"
 
 BDEPEND="
 	virtual/pkgconfig
-	>=dev-python/cython-3.3.0[${PYTHON_USEDEP}]
 	test? (
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/pillow[${PYTHON_USEDEP}]
@@ -60,15 +59,12 @@ EPYTEST_DESELECT=(
 	tests/test_timeout.py
 )
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-19.2.0-no-strip-lto.patch
+)
+
 src_prepare() {
 	default
-
-	# generated/ has no __init__ files, so Cython would take cimports of av.*
-	# from an installed older av (which ships .pxd files) instead
-	local f
-	for f in av/{,*/}__init__.pxd; do
-		cp "${f}" "generated/${f}" || die
-	done
 
 	# package directory must be deleted due to C ext.
 	# use PV instead of reading from pkg. dir.
@@ -76,6 +72,11 @@ src_prepare() {
 	-e 's|about = {}|about = {"__version__": "'"${PV}"'"}|' \
 	-e '/with open/,+2d' \
 	docs/conf.py || die
+}
+
+python_configure_all() {
+	# setup.py compiles with one job per CPU unless told otherwise
+	DISTUTILS_ARGS=( build_ext -j "$(makeopts_jobs)" )
 }
 
 python_compile_all() {
